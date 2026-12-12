@@ -68,11 +68,13 @@ The rubric talks to the contract Redline gives the model, which is public:
   `redline_diff`, `redline_list`, `redline_read`, `redline_search`, and `redline_submit`, which
   ends the review with `APPROVE` or `REQUEST_CHANGES`;
 - the rules `review.mjs` enforces whatever a rubric says: a finding must quote text from the diff,
-  the pull request's text or a commit message; a blocking finding always requests changes; a
+  the pull request's text or a commit message, or, for a changed file the diff could not show, that
+  file; a blocking finding always requests changes; a
   `reads-as-generated` finding, and a `misleading-text` finding on the description, never block.
 
-If you rewrite the rubric, keep those parts: a review that never calls `redline_submit`, or whose
-findings quote nothing, ends without a verdict.
+If you rewrite the rubric, keep those parts: a review that never calls `redline_submit` ends without
+a verdict, findings that quote nothing are dropped, and a request for changes left with no finding
+fails the check.
 
 ## What it is not
 
