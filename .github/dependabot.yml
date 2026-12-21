@@ -26,3 +26,12 @@ updates:
       npm:
         patterns:
           - "*"
+    # fast-check 5 needs Node 22.12: its package says so, and it calls Iterator.from at import,
+    # which Node 20 does not have. package.json and CONTRIBUTING.md keep Node 20 as the floor, so
+    # the bump cannot land (#50). This entry goes when the floor moves to Node 22;
+    # test/check-rubric.test.js then needs `import * as fc from 'fast-check'`, since 5 has no
+    # default export.
+    ignore:
+      - dependency-name: fast-check
+        versions:
+          - ">=5.0.0"
