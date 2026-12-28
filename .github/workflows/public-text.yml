@@ -19,6 +19,6 @@ concurrency:
 jobs:
   public-text:
     # The uses pin and redline-ref are one commit of askalf/ci's main; move them together.
-    uses: askalf/ci/.github/workflows/public-text.yml@3a6634ca5124b42edd977f8034e5f3d1680cb51a # main 2026-12-27, askalf/ci#328
+    uses: askalf/ci/.github/workflows/public-text.yml@8a73c58f85caf19b6fa5b1fc4a5a02c012751297 # main 2026-12-28, askalf/ci#333
     with:
-      redline-ref: 3a6634ca5124b42edd977f8034e5f3d1680cb51a
+      redline-ref: 8a73c58f85caf19b6fa5b1fc4a5a02c012751297
