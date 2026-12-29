@@ -49,9 +49,9 @@ jobs:
     # is fetched.
     if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository)
     # Pinned so a change to the review workflow reaches this repository only through a reviewed bump here.
-    uses: askalf/ci/.github/workflows/redline-review.yml@ae76611fda8a5c0f43595bc07a1a6ec1c474449b # main 2026-12-29, askalf/ci#337
+    uses: askalf/ci/.github/workflows/redline-review.yml@9a720d854f56dceb6ec1d72740d779677c790c99 # main 2026-12-29, askalf/ci#339
     with:
-      redline-ref: ae76611fda8a5c0f43595bc07a1a6ec1c474449b
+      redline-ref: 9a720d854f56dceb6ec1d72740d779677c790c99
       runner-label: redline
       # A second lens: every head the review approves is read once more in the same job, as this
       # account, with a narrower rubric the runner host keeps for it. It never changes this job's
